@@ -1,0 +1,27 @@
+<h2>Registro</h2>
+
+{% if messages %}
+  <div>
+    {% for mensagem in messages %}
+      {% if mensagem.tags == 'error' %}
+        <p style="color:red">{{ mensagem }}</p>
+      {% elif mensagem.tags == 'success' %}
+        <p style="color:green">{{ mensagem }}</p>
+      {% else %}
+        <p>{{ mensagem }}</p>
+      {% endif %}
+    {% endfor %}
+  </div>
+{% endif %}
+
+
+<form method="post">
+  {% csrf_token %}
+  <input type="text" name="username" placeholder="Usuário"><br>
+  <input type="password" name="password" placeholder="Senha"><br>
+  <input type="password" name="password2" placeholder="Confirmar Senha"><br>
+  <button type="submit">Registrar</button>
+</form>
+
+
+<a href="{% url 'login' %}">Já tem conta? Faça login</a>
